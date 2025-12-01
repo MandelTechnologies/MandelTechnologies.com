@@ -11,7 +11,7 @@ function LandingPage() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">M</span>
+              <span className="text-primary-foreground font-bold text-base">MT</span>
             </div>
             <span className="text-xl font-semibold tracking-tight">Mandel Technologies</span>
           </div>
@@ -66,7 +66,7 @@ function LandingPage() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">M</span>
+              <span className="text-primary-foreground font-bold text-xs">MT</span>
             </div>
             <span className="text-sm text-muted-foreground">
               © {new Date().getFullYear()} Mandel Technologies, Inc.
