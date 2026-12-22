@@ -1,7 +1,8 @@
+import { CollectionArt } from './collection-art'
 import { SignalArt } from './signal-art'
 
 const illustrations: Partial<Record<string, () => React.ReactNode>> = {
-  dollshelf: Collection,
+  dollshelf: CollectionArt,
   phroob: Studio,
   quantchat: SignalArt,
   thinkstrong: Memory,
@@ -111,82 +112,6 @@ function Floors() {
       <circle cx="396" cy="48" r="6" fill="currentColor" />
       <circle cx="396" cy="48" r="12" opacity=".55" />
     </>
-  )
-}
-
-function Collection() {
-  return (
-    <g strokeLinejoin="round" strokeLinecap="round">
-      <defs>
-        <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="currentColor" stopOpacity=".44" />
-          <stop offset="1" stopColor="currentColor" stopOpacity=".06" />
-        </linearGradient>
-        <g id="card">
-          <rect
-            x="-87"
-            y="-119"
-            width="174"
-            height="238"
-            rx="16"
-            fill="var(--background)"
-            strokeWidth="1.4"
-          />
-          <rect
-            x="-80"
-            y="-112"
-            width="160"
-            height="224"
-            rx="11"
-            fill="url(#satin)"
-            fillOpacity=".4"
-            strokeOpacity=".35"
-          />
-        </g>
-        <path
-          id="glint"
-          d="M0 -14 Q2 -2 11 0 Q2 2 0 14 Q-2 2 -11 0 Q-2 -2 0 -14Z"
-          fill="currentColor"
-          stroke="none"
-        />
-      </defs>
-      {[-1, 1].map((side) => (
-        <g
-          key={side}
-          transform={`translate(${280 + side * 84} 191) rotate(${side * 19})`}
-          opacity=".66"
-        >
-          <use href="#card" />
-          <use href="#glint" x={side * 50} y="-78" />
-          <use href="#glint" x={side * 39} y="30" />
-          <path d="M-60 77H60 M-60 87H43" opacity=".55" />
-        </g>
-      ))}
-      <g transform="translate(280 165)">
-        <use href="#card" />
-        <g strokeWidth="1.6">
-          <path d="M-10 -77a10 10 0 1 1 15 8 Q0 -66 0 -60L-43 -38H43L0 -60" />
-          <path
-            fill="var(--background)"
-            d="M-23 -52L-14 -56Q0 -23 14 -56L23 -52L26 -32L17 -9Q47 19 60 61Q0 89 -60 61Q-47 19 -17 -9L-26 -32Z"
-          />
-          <path
-            fill="url(#satin)"
-            d="M-23 -52L-14 -56Q0 -23 14 -56L23 -52L26 -32L17 -9Q47 19 60 61Q0 89 -60 61Q-47 19 -17 -9L-26 -32Z"
-          />
-          <path d="M-19 -15Q0 -11 19 -15M-17 -9Q0 -5 17 -9 M-56 52Q0 77 56 52" />
-          <path
-            d="M-12 -8 Q-29 22 -35 60M-5 -7L-11 64M5 -7L11 64 M12 -8Q29 22 35 60"
-            opacity=".55"
-          />
-        </g>
-        <use href="#glint" x="-51" y="-3" />
-        <use href="#glint" x="49" y="-55" />
-        <use href="#glint" transform="translate(58 -69) scale(.42)" />
-      </g>
-      <use href="#glint" x="62" y="151" />
-      <use href="#glint" x="499" y="224" />
-    </g>
   )
 }
 

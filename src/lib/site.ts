@@ -55,6 +55,8 @@ export interface Product {
   icon: string
   /** Any CSS color. Becomes the accent for the whole shell on this product. */
   accent: string
+  /** Optional CSS gradient for the main button, in place of the accent. */
+  gradient?: string
   category: string
   status: ProductStatus
   featureSummary: string
@@ -285,6 +287,7 @@ export const products: Array<Product> = [
     name: 'DollShelf',
     icon: '/products/dollshelf.png',
     accent: '#ff93c7',
+    gradient: 'linear-gradient(100deg, #5cb8ff, #b99aff 45%, #ff93c7 85%)',
     category: 'Doll collecting',
     status: 'private-beta',
     featureSummary: 'Photo scans, checklists, wishlists',

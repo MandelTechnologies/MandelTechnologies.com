@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { advance, clamp } from '@/lib/motion'
 
 const WIDTH = 560
 const BASELINE = 305 // where the points' dashed guides end
@@ -12,7 +13,6 @@ const FOLLOW_GAP = 66 // spacing of the points while they follow a pointer
 const EDGE = 80 // points fade in and out over this distance
 
 type Pull = { x: number; y: number }
-type Spring = { value: number; velocity: number }
 type Track = { x: Array<number>; y: Array<number>; time: Array<number> }
 
 const STILL: Pull = { x: 0, y: 0 }
@@ -110,17 +110,7 @@ function lookUp(from: Array<number>, to: Array<number>, value: number) {
   return to[low] + share * (to[high] - to[low])
 }
 
-/** Advance a critically damped spring exactly, whatever the frame rate. */
-function advance(spring: Spring, target: number, rate: number, dt: number) {
-  const offset = spring.value - target
-  const slope = spring.velocity + rate * offset
-  const decay = Math.exp(-rate * dt)
-  spring.value = target + (offset + slope * dt) * decay
-  spring.velocity = (spring.velocity - rate * slope * dt) * decay
-}
-
 const wrap = (n: number) => n - Math.floor(n)
-const clamp = (n: number, limit: number) => Math.max(-limit, Math.min(limit, n))
 const guide = (y: number) => `M0 -28V${(BASELINE - y).toFixed(2)}`
 
 /**

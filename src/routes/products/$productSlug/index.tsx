@@ -50,6 +50,7 @@ function ProductOverview() {
                   target="_blank"
                   rel="noreferrer"
                   className={buttonPrimary}
+                  style={{ backgroundImage: product.gradient }}
                 >
                   {action.label} <ArrowUpRight className="size-4" />
                 </a>
