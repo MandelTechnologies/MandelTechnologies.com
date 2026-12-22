@@ -9,38 +9,113 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductsIndexRouteImport } from './routes/products/index'
+import { Route as ProductsProductSlugRouteRouteImport } from './routes/products/$productSlug/route'
+import { Route as ProductsProductSlugIndexRouteImport } from './routes/products/$productSlug/index'
+import { Route as ProductsProductSlugSectionRouteImport } from './routes/products/$productSlug/$section'
 
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsProductSlugRouteRoute =
+  ProductsProductSlugRouteRouteImport.update({
+    id: '/products/$productSlug',
+    path: '/products/$productSlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsProductSlugIndexRoute =
+  ProductsProductSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => ProductsProductSlugRouteRoute,
+  } as any)
+const ProductsProductSlugSectionRoute =
+  ProductsProductSlugSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => ProductsProductSlugRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/products/$productSlug': typeof ProductsProductSlugRouteRouteWithChildren
+  '/products': typeof ProductsIndexRoute
+  '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
+  '/products/$productSlug/': typeof ProductsProductSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/products': typeof ProductsIndexRoute
+  '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
+  '/products/$productSlug': typeof ProductsProductSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/products/$productSlug': typeof ProductsProductSlugRouteRouteWithChildren
+  '/products/': typeof ProductsIndexRoute
+  '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
+  '/products/$productSlug/': typeof ProductsProductSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/products/$productSlug'
+    | '/products'
+    | '/products/$productSlug/$section'
+    | '/products/$productSlug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/products'
+    | '/products/$productSlug/$section'
+    | '/products/$productSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/products/$productSlug'
+    | '/products/'
+    | '/products/$productSlug/$section'
+    | '/products/$productSlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ProductsProductSlugRouteRoute: typeof ProductsProductSlugRouteRouteWithChildren
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +123,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$productSlug': {
+      id: '/products/$productSlug'
+      path: '/products/$productSlug'
+      fullPath: '/products/$productSlug'
+      preLoaderRoute: typeof ProductsProductSlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$productSlug/': {
+      id: '/products/$productSlug/'
+      path: '/'
+      fullPath: '/products/$productSlug/'
+      preLoaderRoute: typeof ProductsProductSlugIndexRouteImport
+      parentRoute: typeof ProductsProductSlugRouteRoute
+    }
+    '/products/$productSlug/$section': {
+      id: '/products/$productSlug/$section'
+      path: '/$section'
+      fullPath: '/products/$productSlug/$section'
+      preLoaderRoute: typeof ProductsProductSlugSectionRouteImport
+      parentRoute: typeof ProductsProductSlugRouteRoute
+    }
   }
 }
 
+interface ProductsProductSlugRouteRouteChildren {
+  ProductsProductSlugSectionRoute: typeof ProductsProductSlugSectionRoute
+  ProductsProductSlugIndexRoute: typeof ProductsProductSlugIndexRoute
+}
+
+const ProductsProductSlugRouteRouteChildren: ProductsProductSlugRouteRouteChildren =
+  {
+    ProductsProductSlugSectionRoute: ProductsProductSlugSectionRoute,
+    ProductsProductSlugIndexRoute: ProductsProductSlugIndexRoute,
+  }
+
+const ProductsProductSlugRouteRouteWithChildren =
+  ProductsProductSlugRouteRoute._addFileChildren(
+    ProductsProductSlugRouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ProductsProductSlugRouteRoute: ProductsProductSlugRouteRouteWithChildren,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

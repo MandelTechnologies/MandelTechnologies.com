@@ -1,66 +1,67 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/geist-mono/index.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * One dark, warm-ink theme. `--brand` is the company amber and never changes.
+ * `--primary` is the accent of whatever the visitor is looking at: it defaults
+ * to the brand and is overridden on <html> with the current product's accent.
+ */
 :root {
-  --background: oklch(0.985 0.002 240);
-  --foreground: oklch(0.145 0.015 240);
-  --card: oklch(0.995 0.001 240);
-  --card-foreground: oklch(0.145 0.015 240);
-  --popover: oklch(0.995 0.001 240);
-  --popover-foreground: oklch(0.145 0.015 240);
-  --primary: oklch(0.75 0.15 75);
-  --primary-foreground: oklch(0.15 0.02 75);
-  --secondary: oklch(0.96 0.005 240);
-  --secondary-foreground: oklch(0.25 0.015 240);
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.55 0.015 240);
-  --accent: oklch(0.75 0.15 75);
-  --accent-foreground: oklch(0.15 0.02 75);
-  --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.91 0.005 240);
-  --input: oklch(0.91 0.005 240);
-  --ring: oklch(0.75 0.15 75);
-  --radius: 0.5rem;
-}
+  color-scheme: dark;
 
-.dark {
-  --background: oklch(0.09 0.015 260);
-  --foreground: oklch(0.95 0.01 60);
-  --card: oklch(0.12 0.015 260);
-  --card-foreground: oklch(0.95 0.01 60);
-  --popover: oklch(0.12 0.015 260);
-  --popover-foreground: oklch(0.95 0.01 60);
-  --primary: oklch(0.78 0.14 70);
-  --primary-foreground: oklch(0.12 0.02 70);
-  --secondary: oklch(0.18 0.015 260);
-  --secondary-foreground: oklch(0.95 0.01 60);
-  --muted: oklch(0.18 0.015 260);
-  --muted-foreground: oklch(0.65 0.02 60);
-  --accent: oklch(0.78 0.14 70);
-  --accent-foreground: oklch(0.12 0.02 70);
-  --destructive: oklch(0.45 0.18 25);
-  --destructive-foreground: oklch(0.95 0.01 60);
-  --border: oklch(0.22 0.015 260);
-  --input: oklch(0.22 0.015 260);
-  --ring: oklch(0.78 0.14 70);
+  --brand: oklch(0.82 0.135 78);
+  --brand-foreground: oklch(0.18 0.02 78);
+
+  --background: #0e0f10;
+  --foreground: #f5f3ee;
+  --surface: #131415;
+  --card: #191a1b;
+  --card-foreground: var(--foreground);
+  --popover: #1b1c1e;
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.18 0.02 80);
+  --secondary: #212224;
+  --secondary-foreground: var(--foreground);
+  --muted: #212224;
+  --muted-foreground: #adb0b3;
+  --faint: #898c90;
+  --accent: #242628;
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: #2a2c2e;
+  --input: #2a2c2e;
+  --ring: var(--primary);
+  --radius: 0.5rem;
+
+  --header-h: 3.75rem;
+  --drawer-w: 18rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -68,134 +69,173 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+
+  --animate-rise: rise 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
 
   html {
-    scroll-behavior: smooth;
+    scrollbar-color: var(--border) transparent;
   }
 
   body {
-    @apply bg-background text-foreground m-0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-      'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    @apply bg-background text-foreground m-0 font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Custom animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+/* Small uppercase mono label used for eyebrows, captions and nav groups. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
+/* Faint dot grid, used behind the drawer's context box and figure plates. */
+@utility dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, var(--foreground) 9%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 16px 16px;
 }
 
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Wash of the current accent from the top-left corner. */
+@utility accent-wash {
+  background-image: radial-gradient(
+    130% 90% at 0% 0%,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 62%
+  );
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.context-card {
+  background: linear-gradient(
+    120deg,
+    var(--card) 35%,
+    color-mix(in oklab, var(--primary) 10%, var(--card))
+  );
 }
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.6s ease-out forwards;
-}
-
-/* Stagger delays for animations */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-600 { animation-delay: 600ms; }
-
-/* Noise texture overlay */
-.noise-overlay::before {
+.context-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  background: radial-gradient(circle, var(--primary) 1px, transparent 1.25px) 0
+    0 / 8px 8px;
+  mask-image: linear-gradient(105deg, transparent 50%, black);
+  opacity: 0.25;
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-[72rem] px-6 sm:px-10 xl:px-16;
+}
+.product-hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  padding-block: clamp(1.5rem, 4vh, 3.5rem) clamp(3rem, 7vh, 5.5rem);
+}
+.hero-name {
+  font-size: min(9.5cqw, 6.5rem);
+  overflow-wrap: anywhere;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.hero-art {
+  position: relative;
+  aspect-ratio: 1.44;
+  margin: -4% -6% -4% 0;
+  color: var(--primary);
   pointer-events: none;
 }
-
-/* Grid pattern */
-.grid-pattern {
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+.hero-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, currentColor 8%, transparent),
+    transparent
+  );
+}
+.hero-art > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, oklch(0.85 0.12 50) 50%, var(--primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@container (width < 39rem) {
+  .product-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0 1.25rem;
+  }
+  .hero-name {
+    font-size: clamp(3rem, 18cqw, 5rem);
+  }
+  .hero-art {
+    width: min(100%, 22rem);
+    margin: 0.5rem auto 0;
+    aspect-ratio: 1.9;
+  }
 }

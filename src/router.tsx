@@ -1,6 +1,7 @@
 import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import * as TanstackQuery from './integrations/tanstack-query/root-provider'
+import { NotFound } from './components/not-found'
 
 // Import the generated route tree
 import { routeTree } from './routeTree.gen'
@@ -13,6 +14,9 @@ export const getRouter = () => {
     routeTree,
     context: { ...rqContext },
     defaultPreload: 'intent',
+    defaultNotFoundComponent: NotFound,
+    // Without this a new page opens at the previous page's scroll position.
+    scrollRestoration: true,
     Wrap: (props: { children: React.ReactNode }) => {
       return (
         <TanstackQuery.Provider {...rqContext}>

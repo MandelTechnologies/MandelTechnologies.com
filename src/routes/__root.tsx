@@ -1,12 +1,17 @@
 import {
   HeadContent,
+  Outlet,
   Scripts,
   createRootRouteWithContext,
+  useParams,
 } from '@tanstack/react-router'
 
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
+import { NotFound } from '@/components/not-found'
+import { AppShell } from '@/components/shell/app-shell'
+import { company, getProduct } from '@/lib/site'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -23,12 +28,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Mandel Technologies | Financial Technology Solutions',
+        name: 'theme-color',
+        content: '#151412',
+      },
+      {
+        title: company.name,
       },
       {
         name: 'description',
-        content:
-          'Mandel Technologies builds modern financial software. Secure, scalable, and designed for the future.',
+        content: company.description,
       },
     ],
     links: [
@@ -36,22 +44,49 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: appCss,
       },
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/favicon.svg',
+      },
+      {
+        rel: 'manifest',
+        href: '/manifest.json',
+      },
     ],
   }),
 
   shellComponent: RootDocument,
+  component: RootLayout,
+  notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  // The accent follows the product being viewed. It is set on <html> so that
+  // menus and sheets, which render in a portal on <body>, pick it up too.
+  const params = useParams({ strict: false })
+  const product = getProduct(params.productSlug)
+  const style = product
+    ? ({ '--primary': product.accent } as React.CSSProperties)
+    : undefined
+
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" style={style}>
       <head>
         <HeadContent />
       </head>
-      <body className="antialiased">
+      <body>
         {children}
         <Scripts />
       </body>
     </html>
+  )
+}
+
+function RootLayout() {
+  return (
+    <AppShell>
+      <Outlet />
+    </AppShell>
   )
 }
