@@ -2,9 +2,8 @@ const illustrations: Partial<Record<string, () => React.ReactNode>> = {
   dollshelf: Collection,
   phroob: Studio,
   quantchat: Signal,
-  'brain-trainer': Memory,
+  thinkstrong: Memory,
   'the-mall-directory': Floors,
-  lattice: Lattice,
   animaquest: Compass,
   lifescroll: Garden,
 }
@@ -166,40 +165,6 @@ function Floors() {
       <path d="M280 223V111H396V48" strokeDasharray="3 5" />
       <circle cx="396" cy="48" r="6" fill="currentColor" />
       <circle cx="396" cy="48" r="12" opacity=".55" />
-    </>
-  )
-}
-
-function Lattice() {
-  return (
-    <>
-      {Array.from({ length: 5 }, (_plane, layer) => (
-        <g
-          key={layer}
-          transform={`translate(280 ${106 + 37 * layer})`}
-          opacity={1 - layer * 0.14}
-        >
-          {Array.from({ length: 5 }, (_, i) => (
-            <g key={i} transform={`translate(${(i - 2) * 41} ${(i - 2) * 19})`}>
-              <path d="M-82 38L82 -38" strokeOpacity=".6" />
-              <path
-                transform="scale(-1 1)"
-                d={`M${(i - 2) * 82 - 82} 38L${(i - 2) * 82 + 82} -38`}
-                strokeOpacity=".55"
-              />
-              {Array.from({ length: 5 }, (_node, j) => (
-                <g
-                  key={j}
-                  transform={`translate(${(j - 2) * 41} ${(2 - j) * 19})`}
-                >
-                  {layer < 4 ? <path d="M0 0V37" opacity=".6" /> : null}
-                  <circle r="3" fill="currentColor" />
-                </g>
-              ))}
-            </g>
-          ))}
-        </g>
-      ))}
     </>
   )
 }

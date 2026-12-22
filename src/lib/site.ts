@@ -5,7 +5,6 @@ import {
   Building2,
   Dumbbell,
   House,
-  Layers,
   LayoutPanelLeft,
   LifeBuoy,
   MonitorSmartphone,
@@ -22,23 +21,17 @@ export const company = {
   name: 'Mandel Technologies',
   legalName: 'Mandel Tech, Inc.',
   email: 'support@mandeltechnologies.com',
+  url: 'https://www.mandeltechnologies.com',
   tagline: 'Independent software studio',
-  description:
-    'We build web and iPhone apps, including DollShelf, Phroob and QuantChat.',
+  description: 'We make apps people enjoy.',
 }
 
-/** 'in-house' is for things we use ourselves and do not offer to anyone else. */
-export type ProductStatus =
-  | 'live'
-  | 'in-development'
-  | 'in-house'
-  | 'private-beta'
+export type ProductStatus = 'live' | 'in-development' | 'private-beta'
 
 export const statusLabel: Record<ProductStatus, string> = {
   live: 'Live',
   'private-beta': 'Private beta',
   'in-development': 'In development',
-  'in-house': 'In-house',
 }
 
 export type SectionKind = 'features' | 'platforms' | 'support'
@@ -106,126 +99,6 @@ const phroob = { label: 'phroob.com', href: 'https://phroob.com' }
 
 export const products: Array<Product> = [
   {
-    slug: 'dollshelf',
-    name: 'DollShelf',
-    icon: '/products/dollshelf.png',
-    accent: '#ff93c7',
-    category: 'Doll collecting',
-    status: 'private-beta',
-    featureSummary: 'Photo scans, checklists, wishlists',
-    description:
-      'Identify dolls from a shelf photo and track each outfit, shoe and accessory in your collection.',
-    website: dollShelf,
-    action: { ...dollbook, label: 'Browse the Dollbook' },
-    platforms: [
-      {
-        name: 'iPhone',
-        detail:
-          'Scan and organize your collection in the private TestFlight beta.',
-      },
-      {
-        name: 'Web',
-        detail: 'Browse dolls by brand, line and release.',
-        link: dollbook,
-      },
-    ],
-    features: [
-      {
-        title: 'Shelf scans',
-        body: 'Photograph several dolls at once and review the matches.',
-      },
-      {
-        title: 'Dollbook',
-        body: 'Browse releases and check which pieces came with each doll.',
-      },
-      {
-        title: 'Your shelf',
-        body: 'Keep a separate checklist for every copy you own.',
-      },
-      { title: 'Wishlist', body: 'Save the dolls you’re looking for.' },
-    ],
-    support: [
-      emailSupport('support+dollshelf@mandeltechnologies.com'),
-      {
-        label: 'Help',
-        link: {
-          label: 'dollshelf.com/support',
-          href: 'https://dollshelf.com/support',
-        },
-      },
-      {
-        label: 'Privacy',
-        link: {
-          label: 'dollshelf.com/privacy',
-          href: 'https://dollshelf.com/privacy',
-        },
-      },
-    ],
-    links: [dollShelf, dollbook],
-    sections: appSections,
-  },
-  {
-    slug: 'phroob',
-    name: 'Phroob',
-    icon: '/products/phroob.svg',
-    accent: '#9faaff',
-    category: 'App builder',
-    status: 'in-development',
-    featureSummary: 'Workspaces, coding agents, Git',
-    description:
-      'Describe a website or iPhone app, build it with a coding agent and keep the source code.',
-    website: phroob,
-    action: { ...phroob, label: 'Visit Phroob' },
-    platforms: [
-      {
-        name: 'Web',
-        detail: 'Create a workspace and review code changes in Phroob Studio.',
-        link: phroob,
-      },
-      {
-        name: 'iPhone',
-        detail: 'Follow builds and reply to your agent from your phone.',
-      },
-    ],
-    features: [
-      {
-        title: 'Private workspaces',
-        body: 'Start with a brief or import a Lattice project.',
-      },
-      {
-        title: 'Coding agents',
-        body: 'Choose an agent and describe the next change.',
-      },
-      {
-        title: 'Code review',
-        body: 'Inspect changed files and undo the last revision.',
-      },
-      {
-        title: 'Source export',
-        body: 'Clone your Git repository and continue working locally.',
-      },
-    ],
-    support: [
-      emailSupport('support+phroob@mandeltechnologies.com'),
-      {
-        label: 'Help',
-        link: {
-          label: 'phroob.com/support',
-          href: 'https://phroob.com/support',
-        },
-      },
-      {
-        label: 'Privacy',
-        link: {
-          label: 'phroob.com/privacy',
-          href: 'https://phroob.com/privacy',
-        },
-      },
-    ],
-    links: [phroob],
-    sections: appSections,
-  },
-  {
     slug: 'quantchat',
     name: 'QuantChat',
     icon: '/products/quantchat.svg',
@@ -284,8 +157,12 @@ export const products: Array<Product> = [
     ],
     support: [
       {
+        ...emailSupport('support+quantchat@mandeltechnologies.com'),
+        detail: 'For any question, including trouble signing in.',
+      },
+      {
         label: 'Help',
-        detail: 'Questions about your account or the product.',
+        detail: 'Support for your account. Requires signing in.',
         link: {
           label: 'quantchat.com/support',
           href: 'https://quantchat.com/support',
@@ -314,119 +191,6 @@ export const products: Array<Product> = [
       { label: 'MCP setup', href: 'https://quantchat.com/mcp' },
     ],
     sections: appSections,
-  },
-
-  {
-    slug: 'animaquest',
-    name: 'AnimaQuest',
-    icon: '/products/animaquest.png',
-    accent: '#ffbc70',
-    category: 'Caravan RPG',
-    status: 'in-development',
-    featureSummary: 'Exploration, trading, combat',
-    description:
-      'Lead a caravan from Oakshire to Sunport. Trade goods between towns and defend your wagon on the road.',
-    platforms: [{ name: 'iPhone', detail: 'A role-playing game for iOS.' }],
-    features: [
-      {
-        title: 'Caravan routes',
-        body: 'Explore towns along the northern road.',
-      },
-      {
-        title: 'Trading',
-        body: 'Buy goods in one town and sell them in the next.',
-      },
-      {
-        title: 'Gathering',
-        body: 'Collect wood and ore as your skills improve.',
-      },
-      {
-        title: 'Combat',
-        body: 'Choose a sword, bow or staff to defend your caravan.',
-      },
-    ],
-    support: [emailSupport('support+anima-quest@mandeltechnologies.com')],
-    links: [],
-    sections: appSections,
-  },
-  {
-    slug: 'lifescroll',
-    name: 'LifeScroll',
-    icon: '/products/lifescroll.png',
-    accent: '#83dcba',
-    category: 'Screen time',
-    status: 'in-development',
-    featureSummary: 'Focus timer, quiet hours, breaks',
-    description:
-      'Set quiet hours for distracting apps and grow a little garden with the time you spend focused.',
-    platforms: [
-      { name: 'iPhone', detail: 'Use the focus timer without an account.' },
-    ],
-    features: [
-      {
-        title: 'Focus timer',
-        body: 'Set aside time for a task and track your sessions.',
-      },
-      {
-        title: 'Quiet hours',
-        body: 'Choose apps and websites to pause during the day.',
-      },
-      {
-        title: 'Short breaks',
-        body: 'Complete a challenge to take a timed break.',
-      },
-      {
-        title: 'Focus garden',
-        body: 'Name your companion and watch your garden grow.',
-      },
-    ],
-    support: [emailSupport('support+lifescroll@mandeltechnologies.com')],
-    links: [],
-    sections: appSections,
-  },
-  {
-    slug: 'brain-trainer',
-    name: 'Thinkstrong',
-    icon: '/products/brain-trainer.png',
-    accent: 'oklch(0.78 0.13 300)',
-    category: 'Cognitive training',
-    status: 'in-development',
-    featureSummary: 'Memory, reaction time, mental math',
-    description: 'Train your memory and reflexes with short daily exercises.',
-    platforms: [
-      {
-        name: 'iOS',
-        detail: 'iPhone app in development.',
-      },
-    ],
-    features: [
-      { title: 'Number Memory', body: 'Remember the longest number you can.' },
-      {
-        title: 'Verbal Memory',
-        body: 'Keep as many words in memory as you can.',
-      },
-      {
-        title: 'Sequence Memory',
-        body: 'Repeat an ever-longer pattern of tiles.',
-      },
-      { title: 'Reaction Time', body: 'How fast can you respond?' },
-      { title: 'Color Clash', body: 'Name the ink, ignore the word.' },
-      { title: 'Mental Math', body: 'Solve as many as you can in a minute.' },
-      { title: 'Quick Glance', body: 'Catch two things in a single flash.' },
-      { title: 'N-Back', body: 'Spot repeats from a few steps ago.' },
-    ],
-    support: [emailSupport('support+braintrainer@mandeltechnologies.com')],
-    links: [],
-    sections: [
-      {
-        slug: 'exercises',
-        label: 'Exercises',
-        kind: 'features',
-        icon: Dumbbell,
-      },
-      platforms,
-      support,
-    ],
   },
   {
     slug: 'the-mall-directory',
@@ -517,86 +281,253 @@ export const products: Array<Product> = [
     sections: appSections,
   },
   {
-    slug: 'lattice',
-    name: 'Lattice',
-    icon: '/products/lattice.svg',
-    accent: 'oklch(0.8 0.11 205)',
-    category: 'App development',
-    status: 'in-house',
-    featureSummary: 'Modules, type checks, audit logs',
-    description: 'Our in-house toolkit for building web and mobile apps.',
+    slug: 'dollshelf',
+    name: 'DollShelf',
+    icon: '/products/dollshelf.png',
+    accent: '#ff93c7',
+    category: 'Doll collecting',
+    status: 'private-beta',
+    featureSummary: 'Photo scans, checklists, wishlists',
+    description:
+      'Identify dolls from a shelf photo and track each outfit, shoe and accessory in your collection.',
+    website: dollShelf,
+    action: { ...dollbook, label: 'Browse the Dollbook' },
     platforms: [
-      { name: 'API', detail: 'Rust, with axum, SQLx and Postgres.' },
+      {
+        name: 'iPhone',
+        detail:
+          'Scan and organize your collection in the private TestFlight beta.',
+      },
       {
         name: 'Web',
-        detail: 'Next.js App Router with React, Tailwind and TanStack Query.',
-      },
-      {
-        name: 'Native',
-        detail: 'An Expo (React Native) app with expo-router.',
-      },
-      {
-        name: 'SDK',
-        detail: 'A typed TypeScript client for the API, used by every app.',
-      },
-      { name: 'CLI', detail: 'A command line tool built on the SDK.' },
-      {
-        name: 'MCP',
-        detail: 'A Model Context Protocol gateway built on the SDK.',
+        detail: 'Browse dolls by brand, line and release.',
+        link: dollbook,
       },
     ],
     features: [
       {
-        title: 'Starter app',
-        body: 'Each project starts with a working reference app.',
+        title: 'Shelf scans',
+        body: 'Photograph several dolls at once and review the matches.',
       },
       {
-        title: 'SQL checked at compile time',
-        body: 'The build checks queries against the database schema.',
+        title: 'Dollbook',
+        body: 'Browse releases and check which pieces came with each doll.',
       },
       {
-        title: 'One folder per entity',
-        body: 'A module has the same name in the API, the SDK, the web and native apps, and the docs.',
+        title: 'Your shelf',
+        body: 'Keep a separate checklist for every copy you own.',
+      },
+      { title: 'Wishlist', body: 'Save the dolls you’re looking for.' },
+    ],
+    support: [
+      emailSupport('support+dollshelf@mandeltechnologies.com'),
+      {
+        label: 'Help',
+        link: {
+          label: 'dollshelf.com/support',
+          href: 'https://dollshelf.com/support',
+        },
       },
       {
-        title: 'Every write is audited',
-        body: 'Each write is a declared action that runs in one transaction and records who did what.',
-      },
-      {
-        title: 'Removable packages',
-        body: 'Optional features ship as packages that can be deleted cleanly.',
-      },
-      {
-        title: 'Exact-decimal money',
-        body: 'Amounts stay exact decimals from the database to the SDK. No floats.',
-      },
-      {
-        title: 'Written for coding agents',
-        body: 'Conventions live in the repo, and the ones that matter are enforced by the build.',
-      },
-      {
-        title: 'Project checks',
-        body: 'A single command runs formatting, lint, tests, typechecks and production builds the way CI does.',
+        label: 'Privacy',
+        link: {
+          label: 'dollshelf.com/privacy',
+          href: 'https://dollshelf.com/privacy',
+        },
       },
     ],
-    support: [],
+    links: [dollShelf, dollbook],
+    sections: appSections,
+  },
+  {
+    slug: 'phroob',
+    name: 'Phroob',
+    icon: '/products/phroob.svg',
+    accent: '#9faaff',
+    category: 'App builder',
+    status: 'in-development',
+    featureSummary: 'Workspaces, coding agents, Git',
+    description:
+      'We’re building a way to make websites and iPhone apps by describing them to a coding agent. You’ll keep the source code.',
+    website: phroob,
+    action: { ...phroob, label: 'Visit Phroob' },
+    platforms: [
+      {
+        name: 'Web',
+        detail:
+          'You’ll create a workspace and review code changes in Phroob Studio.',
+        link: phroob,
+      },
+      {
+        name: 'iPhone',
+        detail: 'You’ll follow builds and reply to your agent from your phone.',
+      },
+    ],
+    features: [
+      {
+        title: 'Private workspaces',
+        body: 'You’ll start each app from a short brief.',
+      },
+      {
+        title: 'Coding agents',
+        body: 'You’ll choose an agent and describe the next change.',
+      },
+      {
+        title: 'Code review',
+        body: 'You’ll inspect changed files and undo the last revision.',
+      },
+      {
+        title: 'Source export',
+        body: 'You’ll clone your Git repository and continue working locally.',
+      },
+    ],
+    support: [
+      emailSupport('support+phroob@mandeltechnologies.com'),
+      {
+        label: 'Help',
+        link: {
+          label: 'phroob.com/support',
+          href: 'https://phroob.com/support',
+        },
+      },
+      {
+        label: 'Privacy',
+        link: {
+          label: 'phroob.com/privacy',
+          href: 'https://phroob.com/privacy',
+        },
+      },
+    ],
+    links: [phroob],
+    sections: appSections,
+  },
+  {
+    slug: 'animaquest',
+    name: 'AnimaQuest',
+    icon: '/products/animaquest.webp',
+    accent: '#ffbc70',
+    category: 'Caravan RPG',
+    status: 'in-development',
+    featureSummary: 'Exploration, trading, combat',
+    description:
+      'Lead a caravan from Oakshire to Sunport. Trade goods between towns and defend your wagon on the road.',
+    platforms: [{ name: 'iPhone', detail: 'A role-playing game for iOS.' }],
+    features: [
+      {
+        title: 'Caravan routes',
+        body: 'Explore towns along the northern road.',
+      },
+      {
+        title: 'Trading',
+        body: 'Buy goods in one town and sell them in the next.',
+      },
+      {
+        title: 'Gathering',
+        body: 'Collect wood and ore as your skills improve.',
+      },
+      {
+        title: 'Combat',
+        body: 'Choose a sword, bow or staff to defend your caravan.',
+      },
+    ],
+    support: [emailSupport('support+anima-quest@mandeltechnologies.com')],
+    links: [],
+    sections: appSections,
+  },
+  {
+    slug: 'lifescroll',
+    name: 'LifeScroll',
+    icon: '/products/lifescroll.png',
+    accent: '#83dcba',
+    category: 'Screen time',
+    status: 'in-development',
+    featureSummary: 'Focus timer, quiet hours, breaks',
+    description:
+      'Set quiet hours for distracting apps and grow a little garden with the time you spend focused.',
+    platforms: [
+      { name: 'iPhone', detail: 'Use the focus timer without an account.' },
+    ],
+    features: [
+      {
+        title: 'Focus timer',
+        body: 'Set aside time for a task and track your sessions.',
+      },
+      {
+        title: 'Quiet hours',
+        body: 'Choose apps and websites to pause during the day.',
+      },
+      {
+        title: 'Short breaks',
+        body: 'Complete a challenge to take a timed break.',
+      },
+      {
+        title: 'Focus garden',
+        body: 'Name your companion and watch your garden grow.',
+      },
+    ],
+    support: [emailSupport('support+lifescroll@mandeltechnologies.com')],
+    links: [],
+    sections: appSections,
+  },
+  {
+    slug: 'thinkstrong',
+    name: 'Thinkstrong',
+    icon: '/products/thinkstrong.png',
+    accent: 'oklch(0.78 0.13 300)',
+    category: 'Cognitive training',
+    status: 'in-development',
+    featureSummary: 'Memory, reaction time, mental math',
+    description: 'Train your memory and reflexes with short daily exercises.',
+    platforms: [
+      {
+        name: 'iOS',
+        detail: 'iPhone app in development.',
+      },
+    ],
+    features: [
+      { title: 'Number Memory', body: 'Remember the longest number you can.' },
+      {
+        title: 'Verbal Memory',
+        body: 'Keep as many words in memory as you can.',
+      },
+      {
+        title: 'Sequence Memory',
+        body: 'Repeat an ever-longer pattern of tiles.',
+      },
+      { title: 'Reaction Time', body: 'How fast can you respond?' },
+      { title: 'Color Clash', body: 'Name the ink, ignore the word.' },
+      { title: 'Mental Math', body: 'Solve as many as you can in a minute.' },
+      { title: 'Quick Glance', body: 'Catch two things in a single flash.' },
+      { title: 'N-Back', body: 'Spot repeats from a few steps ago.' },
+    ],
+    support: [emailSupport('support+braintrainer@mandeltechnologies.com')],
     links: [],
     sections: [
       {
-        slug: 'features',
-        label: 'Features',
+        slug: 'exercises',
+        label: 'Exercises',
         kind: 'features',
-        icon: Blocks,
+        icon: Dumbbell,
       },
-      {
-        slug: 'workspaces',
-        label: 'Workspaces',
-        kind: 'platforms',
-        icon: Layers,
-      },
+      platforms,
+      support,
     ],
   },
 ]
+
+/** Product addresses that have moved. Section paths carry over to the new slug. */
+const renamedProducts: Partial<Record<string, string>> = {
+  'brain-trainer': 'thinkstrong',
+}
+
+/** Where a retired product URL should go, or undefined if it never moved. */
+export function movedProductPath(pathname: string): string | undefined {
+  const [, slug, rest = ''] =
+    pathname.match(/^\/products\/([^/]+)(\/.*)?$/) ?? []
+  if (slug === 'lattice') return '/about'
+  const renamed = slug ? renamedProducts[slug] : undefined
+  return renamed ? `/products/${renamed}${rest}` : undefined
+}
 
 export const overviewIcon = LayoutPanelLeft
 
@@ -611,6 +542,18 @@ export function getSection(
   return slug
     ? product.sections.find((section) => section.slug === slug)
     : undefined
+}
+
+/** The one-line summary shown beside a section link. */
+export function sectionSummary(product: Product, section: ProductSection) {
+  switch (section.kind) {
+    case 'features':
+      return product.featureSummary
+    case 'platforms':
+      return product.platforms.map((platform) => platform.name).join(' · ')
+    case 'support':
+      return product.support.map((entry) => entry.label).join(' · ')
+  }
 }
 
 /* Typed link targets. Everything that navigates goes through these. */

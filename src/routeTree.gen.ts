@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
@@ -16,6 +17,11 @@ import { Route as ProductsProductSlugRouteRouteImport } from './routes/products/
 import { Route as ProductsProductSlugIndexRouteImport } from './routes/products/$productSlug/index'
 import { Route as ProductsProductSlugSectionRouteImport } from './routes/products/$productSlug/$section'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -53,6 +59,7 @@ const ProductsProductSlugSectionRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/$productSlug': typeof ProductsProductSlugRouteRouteWithChildren
   '/products': typeof ProductsIndexRoute
   '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products': typeof ProductsIndexRoute
   '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
   '/products/$productSlug': typeof ProductsProductSlugIndexRoute
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/$productSlug': typeof ProductsProductSlugRouteRouteWithChildren
   '/products/': typeof ProductsIndexRoute
   '/products/$productSlug/$section': typeof ProductsProductSlugSectionRoute
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products/$productSlug'
     | '/products'
     | '/products/$productSlug/$section'
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products'
     | '/products/$productSlug/$section'
     | '/products/$productSlug'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products/$productSlug'
     | '/products/'
     | '/products/$productSlug/$section'
@@ -103,12 +115,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductsProductSlugRouteRoute: typeof ProductsProductSlugRouteRouteWithChildren
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -173,6 +193,7 @@ const ProductsProductSlugRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductsProductSlugRouteRoute: ProductsProductSlugRouteRouteWithChildren,
   ProductsIndexRoute: ProductsIndexRoute,
 }

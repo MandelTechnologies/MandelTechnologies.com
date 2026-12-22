@@ -2,9 +2,20 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Page, Status, buttonPrimary } from '@/components/page'
 import { ProductArt } from '@/components/product-art'
-import { getProduct, sectionLink } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { getProduct, sectionLink, sectionSummary } from '@/lib/site'
 
 export const Route = createFileRoute('/products/$productSlug/')({
+  head: ({ params }) => {
+    const product = getProduct(params.productSlug)
+    if (!product) return {}
+    return pageHead({
+      title: product.name,
+      description: product.description,
+      path: `/products/${product.slug}`,
+      image: product.slug,
+    })
+  },
   component: ProductOverview,
 })
 
@@ -19,11 +30,6 @@ function ProductOverview() {
     (product.website && product.status === 'live'
       ? { href: product.website.href, label: `Open ${product.name}` }
       : undefined)
-  const summaries = {
-    features: product.featureSummary,
-    platforms: product.platforms.map((p) => p.name).join(' · '),
-    support: product.support.map((s) => s.label).join(' · '),
-  }
 
   return (
     <Page key={product.slug}>
@@ -76,7 +82,7 @@ function ProductOverview() {
                   {section.label}
                 </span>
                 <span className="text-muted-foreground col-start-2 row-start-2 text-sm @xl:col-start-auto @xl:row-start-auto @xl:text-[15px]">
-                  {summaries[section.kind]}
+                  {sectionSummary(product, section)}
                 </span>
                 <ArrowRight className="text-faint group-hover:text-primary col-start-3 row-span-2 row-start-1 size-[18px] transition-[color,translate] group-hover:translate-x-1 @xl:col-start-4 @xl:row-span-1" />
               </Link>

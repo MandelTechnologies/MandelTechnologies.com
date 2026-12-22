@@ -1,19 +1,18 @@
-import { Outlet, createFileRoute, notFound } from '@tanstack/react-router'
-import { company, getProduct } from '@/lib/site'
+import {
+  Outlet,
+  createFileRoute,
+  notFound,
+  redirect,
+} from '@tanstack/react-router'
+import { getProduct, movedProductPath } from '@/lib/site'
 
 export const Route = createFileRoute('/products/$productSlug')({
+  beforeLoad: ({ location }) => {
+    const moved = movedProductPath(location.pathname)
+    if (moved) throw redirect({ href: moved, statusCode: 308 })
+  },
   loader: ({ params }) => {
     if (!getProduct(params.productSlug)) throw notFound()
-  },
-  head: ({ params }) => {
-    const product = getProduct(params.productSlug)
-    if (!product) return {}
-    return {
-      meta: [
-        { title: `${product.name} | ${company.name}` },
-        { name: 'description', content: product.description },
-      ],
-    }
   },
   component: Outlet,
 })

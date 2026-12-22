@@ -3,9 +3,13 @@ import { ArrowRight } from 'lucide-react'
 import { MandelbrotFigure } from '@/components/mandelbrot-figure'
 import { Page } from '@/components/page'
 import { ProductList } from '@/components/product-list'
+import { pageHead } from '@/lib/seo'
 import { aboutLink, company, productsLink } from '@/lib/site'
 
-export const Route = createFileRoute('/')({ component: Overview })
+export const Route = createFileRoute('/')({
+  head: () => pageHead({ path: '/' }),
+  component: Overview,
+})
 
 function Overview() {
   return (
@@ -19,6 +23,9 @@ function Overview() {
               <br />
               <em>Technologies</em>
             </h1>
+            <p className="text-muted-foreground mt-5 text-base leading-relaxed sm:text-lg">
+              {company.description}
+            </p>
             <Link
               {...aboutLink}
               className="group mt-7 inline-flex items-center gap-2 text-sm font-medium hover:text-primary"

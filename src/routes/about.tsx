@@ -2,15 +2,20 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { ProductMark } from '@/components/marks'
 import { Page, PageHeader } from '@/components/page'
-import { company, productLink, products, sectionLink } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { company, products, sectionLink } from '@/lib/site'
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [{ title: `About | ${company.name}` }] }),
+  head: () =>
+    pageHead({
+      title: 'About',
+      description: `${company.legalName} ${company.description} Contact us or get help with an app.`,
+      path: '/about',
+    }),
   component: About,
 })
 
 function About() {
-  const template = products.find((product) => product.status === 'in-house')
   return (
     <Page>
       <PageHeader
@@ -33,7 +38,6 @@ function About() {
             const support = product.sections.find(
               (section) => section.kind === 'support',
             )
-            // Only products that have a support page are listed.
             if (!support) return null
             const link = sectionLink(product.slug, support.slug)
 
@@ -56,21 +60,13 @@ function About() {
           })}
         </ul>
       </section>
-      {template ? (
-        <section className="mt-12">
-          <h2 className="label-mono text-faint">Development</h2>
-          <p className="mt-4 text-muted-foreground max-w-xl text-pretty">
-            Our apps share a foundation in{' '}
-            <Link
-              {...productLink(template.slug)}
-              className="text-primary hover:underline underline-offset-4"
-            >
-              {template.name}
-            </Link>
-            , our in-house toolkit for Rust, TypeScript, React and Expo.
-          </p>
-        </section>
-      ) : null}
+      <section className="mt-12">
+        <h2 className="label-mono text-faint">Development</h2>
+        <p className="mt-4 text-muted-foreground max-w-xl text-pretty">
+          Our apps share a foundation in Lattice, our in-house toolkit for Rust,
+          TypeScript, React and Expo.
+        </p>
+      </section>
     </Page>
   )
 }

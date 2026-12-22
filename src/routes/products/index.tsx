@@ -1,10 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page, PageHeader } from '@/components/page'
 import { ProductList } from '@/components/product-list'
-import { company } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/products/')({
-  head: () => ({ meta: [{ title: `Products | ${company.name}` }] }),
+  head: () =>
+    pageHead({
+      title: 'Products',
+      description: 'Apps from Mandel Technologies, live and in development.',
+      path: '/products',
+    }),
   component: Products,
 })
 

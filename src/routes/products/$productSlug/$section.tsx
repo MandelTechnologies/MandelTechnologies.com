@@ -1,7 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { Product } from '@/lib/site'
 import { ExternalAnchor, Page, PageHeader } from '@/components/page'
-import { company, getProduct, getSection } from '@/lib/site'
+import { pageHead } from '@/lib/seo'
+import { getProduct, getSection, sectionSummary } from '@/lib/site'
 
 export const Route = createFileRoute('/products/$productSlug/$section')({
   loader: ({ params }) => {
@@ -12,9 +13,12 @@ export const Route = createFileRoute('/products/$productSlug/$section')({
     const product = getProduct(params.productSlug)
     const section = product && getSection(product, params.section)
     if (!product || !section) return {}
-    return {
-      meta: [{ title: `${section.label} · ${product.name} | ${company.name}` }],
-    }
+    return pageHead({
+      title: `${section.label} · ${product.name}`,
+      description: `${product.name} ${section.label.toLowerCase()}: ${sectionSummary(product, section)}`,
+      path: `/products/${product.slug}/${section.slug}`,
+      image: product.slug,
+    })
   },
   component: ProductSectionPage,
 })
