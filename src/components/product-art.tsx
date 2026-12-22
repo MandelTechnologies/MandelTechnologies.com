@@ -1,7 +1,9 @@
+import { SignalArt } from './signal-art'
+
 const illustrations: Partial<Record<string, () => React.ReactNode>> = {
   dollshelf: Collection,
   phroob: Studio,
-  quantchat: Signal,
+  quantchat: SignalArt,
   thinkstrong: Memory,
   'the-mall-directory': Floors,
   animaquest: Compass,
@@ -50,63 +52,6 @@ export function ProductArt({ slug }: { slug: string }) {
         <Illustration />
       </svg>
     </div>
-  )
-}
-
-// Two profiles interpolated into a rippling surface. The points on the
-// leading edge are decorative, independent of any financial data.
-function Signal() {
-  return (
-    <>
-      <defs>
-        <linearGradient id="signal">
-          <stop stopColor="currentColor" stopOpacity="0" />
-          <stop offset=".24" stopColor="currentColor" stopOpacity=".75" />
-          <stop offset=".52" stopColor="currentColor" stopOpacity=".45" />
-          <stop offset=".72" stopColor="currentColor" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </linearGradient>
-        <radialGradient id="glow">
-          <stop stopColor="currentColor" stopOpacity=".45" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <g stroke="url(#signal)">
-        {Array.from({ length: 54 }, (_, i) => {
-          const t = i / 53
-          const y = 60 * Math.sin(t * Math.PI)
-          return (
-            <path
-              key={i}
-              strokeWidth={i === 0 ? 2 : 1}
-              opacity={i === 0 ? 1 : 0.78 - 0.52 * t}
-              d={`M0 ${258 - 88 * t}
-          C92 ${258 - 90 * t} ${90 + t * 58} ${144 + 144 * t} ${162 + t * 54} ${144 + 144 * t}
-          S${218 + t * 47} ${206 - 78 * t - y} ${260 + t * 60} ${206 - 78 * t - y}
-          C${329 + t * 33} ${206 - 78 * t - y} ${318 + t * 51} ${54 + 205 * t} ${396 + t * 14} ${54 + 205 * t}
-          S${486 - t * 12} ${188 + 62 * t - y} 560 ${188 + 62 * t - y}`}
-            />
-          )
-        })}
-      </g>
-      {[
-        [162, 144],
-        [260, 206],
-        [396, 54],
-      ].map(([x, y]) => (
-        <g key={x} transform={`translate(${x} ${y})`}>
-          <path d={`M0 -28 V${305 - y}`} strokeDasharray="2 5" opacity=".45" />
-          <circle r="27" stroke="none" fill="url(#glow)" />
-          <circle r="9" opacity=".5" />
-          <circle
-            r="4"
-            fill="currentColor"
-            stroke="var(--background)"
-            strokeWidth="1.5"
-          />
-        </g>
-      ))}
-    </>
   )
 }
 

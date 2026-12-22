@@ -207,6 +207,8 @@
   margin: -4% -6% -4% 0;
   color: var(--primary);
   pointer-events: none;
+  /* Swiping sideways plays with interactive art; up and down still scrolls. */
+  touch-action: pan-y pinch-zoom;
 }
 .hero-art::before {
   content: '';
