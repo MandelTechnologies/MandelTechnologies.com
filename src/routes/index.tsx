@@ -17,11 +17,10 @@ function Overview() {
       <div className="@container">
         <header className="product-hero animate-rise">
           <div>
-            <p className="label-mono text-primary mb-5">{company.tagline}</p>
             <h1 className="hero-name font-display">
               Mandel
               <br />
-              <em>Technologies</em>
+              <em>Tech, Inc.</em>
             </h1>
             <p className="text-muted-foreground mt-5 text-base leading-relaxed sm:text-lg">
               {company.description}

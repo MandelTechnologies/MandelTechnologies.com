@@ -22,8 +22,7 @@ export const company = {
   legalName: 'Mandel Tech, Inc.',
   email: 'support@mandeltechnologies.com',
   url: 'https://www.mandeltechnologies.com',
-  tagline: 'Independent software studio',
-  description: 'We make apps people enjoy.',
+  description: 'Exploring the frontier of software development.',
 }
 
 export type ProductStatus = 'live' | 'in-development' | 'private-beta'
