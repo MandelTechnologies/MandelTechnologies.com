@@ -22,7 +22,7 @@ export const company = {
   legalName: 'Mandel Tech, Inc.',
   email: 'support@mandeltechnologies.com',
   url: 'https://www.mandeltechnologies.com',
-  description: 'Exploring the frontier of software development.',
+  description: 'Exploring the frontier of agentic software development.',
 }
 
 export type ProductStatus = 'live' | 'in-development' | 'private-beta'
