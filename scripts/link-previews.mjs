@@ -64,7 +64,8 @@ async function capture([name, path]) {
       '--window-size=1200,630',
       // Draws the Mandelbrot set finished instead of mid-animation.
       '--force-prefers-reduced-motion',
-      '--timeout=9000',
+      // Gives the scripts that draw the art time to run before the photo.
+      '--virtual-time-budget=3000',
       `--screenshot=${file}`,
       base + path,
     ],
