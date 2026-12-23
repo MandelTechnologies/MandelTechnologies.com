@@ -60,13 +60,6 @@ function About() {
           })}
         </ul>
       </section>
-      <section className="mt-12">
-        <h2 className="label-mono text-faint">Development</h2>
-        <p className="mt-4 text-muted-foreground max-w-xl text-pretty">
-          Our apps share a foundation in Lattice, our in-house toolkit for Rust,
-          TypeScript, React and Expo.
-        </p>
-      </section>
     </Page>
   )
 }
