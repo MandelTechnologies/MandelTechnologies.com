@@ -130,7 +130,6 @@ function NavRow({ item }: { item: NavItem }) {
 function ContextBox({ site }: { site: SiteContext }) {
   const { product } = site
   const title = product?.name ?? company.name
-  const tagline = product?.category ?? company.legalName
 
   return (
     <section
@@ -155,9 +154,11 @@ function ContextBox({ site }: { site: SiteContext }) {
           {title}
         </h2>
       </div>
-      <p className="text-muted-foreground relative mt-3 text-[13px] leading-snug">
-        {tagline}
-      </p>
+      {product ? (
+        <p className="text-muted-foreground relative mt-3 text-[13px] leading-snug">
+          {product.category}
+        </p>
+      ) : null}
     </section>
   )
 }

@@ -7,7 +7,7 @@ export const Route = createFileRoute('/products/')({
   head: () =>
     pageHead({
       title: 'Products',
-      description: 'Apps from Mandel Technologies, live and in development.',
+      description: 'Apps from Mandel Tech, live and in development.',
       path: '/products',
     }),
   component: Products,

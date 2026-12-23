@@ -74,7 +74,7 @@ export function useSiteContext(): SiteContext {
     {
       key: 'company',
       label: companyItems.find((item) => item.current)?.label ?? 'Not found',
-      menuLabel: 'Mandel Technologies',
+      menuLabel: 'Mandel Tech',
       items: companyItems,
     },
   ]

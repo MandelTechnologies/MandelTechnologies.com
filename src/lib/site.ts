@@ -18,7 +18,7 @@ import type { LucideIcon } from 'lucide-react'
  */
 
 export const company = {
-  name: 'Mandel Technologies',
+  name: 'Mandel Tech',
   legalName: 'Mandel Tech, Inc.',
   email: 'support@mandeltechnologies.com',
   url: 'https://www.mandeltechnologies.com',

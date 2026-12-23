@@ -1,6 +1,6 @@
 # mandeltechnologies.com
 
-The Mandel Technologies site: a homepage, an about page, and a page for each
+The Mandel Tech site: a homepage, an about page, and a page for each
 product with its features, platforms and support details.
 
 Built with TanStack Start, React and Tailwind CSS.
