@@ -1,15 +1,13 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
-import { ProductMark } from '@/components/marks'
+import { createFileRoute } from '@tanstack/react-router'
 import { Page, PageHeader } from '@/components/page'
 import { pageHead } from '@/lib/seo'
-import { company, products, sectionLink } from '@/lib/site'
+import { company } from '@/lib/site'
 
 export const Route = createFileRoute('/about')({
   head: () =>
     pageHead({
       title: 'About',
-      description: `${company.legalName} ${company.description} Contact us or get help with an app.`,
+      description: `${company.legalName} ${company.description} Contact us by email.`,
       path: '/about',
     }),
   component: About,
@@ -30,36 +28,6 @@ function About() {
           {company.email}
         </a>
       </PageHeader>
-
-      <section className="mt-14">
-        <h2 className="label-mono text-faint">Product support</h2>
-        <ul className="mt-4 border-t">
-          {products.map((product) => {
-            const support = product.sections.find(
-              (section) => section.kind === 'support',
-            )
-            if (!support) return null
-            const link = sectionLink(product.slug, support.slug)
-
-            return (
-              <li key={product.slug} className="border-b">
-                <Link
-                  {...link}
-                  style={{ '--primary': product.accent } as React.CSSProperties}
-                  className="group hover:bg-card -mx-3 flex items-center gap-3 rounded-lg px-3 py-3.5 transition-colors"
-                >
-                  <ProductMark
-                    product={product}
-                    className="size-8 text-[11px]"
-                  />
-                  <span className="font-medium">{product.name}</span>
-                  <ArrowRight className="text-faint group-hover:text-primary ml-auto size-4 transition-[color,translate] group-hover:translate-x-0.5" />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
     </Page>
   )
 }
